@@ -18,6 +18,17 @@ RUN npm ci && npm cache clean --force
 ENV PATH=/opt/node_app/node_modules/.bin:$PATH
 
 WORKDIR /opt/node_app/app
+
+# WORKDIR is created root-owned by the legacy builder (BuildKit chowns it to the
+# current USER, which is why this only breaks on some daemons). COPY --chown
+# sets ownership on the copied files but not on the directory itself, so the
+# later `npm run build` cannot mkdir dist/ and tsc fails with a wall of
+# "error TS5033 ... EACCES: permission denied, mkdir". dist/ is not committed,
+# so it always has to be created.
+USER root
+RUN mkdir -p /opt/node_app/app/dist && chown -R node:node /opt/node_app/app
+USER node
+
 COPY --chown=node:node . .
 
 ARG VERSION=unknown
