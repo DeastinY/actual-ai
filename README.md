@@ -1,3 +1,10 @@
+> **This is a fork.** `@actual-app/api` is bumped to 26.9.0 (upstream's pin
+> fails against a 26.9.0 sync server with `out-of-sync-migrations`), plus a
+> Dockerfile fix for daemons without BuildKit. Build from tag
+> `v2.4.0-fork.10-api26.9`.
+> See **[FORK.md](FORK.md)** for what changed, what was verified, and upstream
+> defects found but deliberately left alone.
+
 # 🤖 Actual AI
 
 This project is a customized fork of the excellent [@sakowicz/actual-ai](https://github.com/sakowicz/actual-ai) repository, to which we extend our sincere thanks for providing a fantastic foundation.
